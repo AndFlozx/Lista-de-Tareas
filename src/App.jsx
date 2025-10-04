@@ -168,10 +168,10 @@ const cancelEdit = () => {
         </ul>
       </section>
     </main>
-    <footer className="footer">Creado por: <strong>Carlos Flor</strong> y <strong>Acosta</strong></footer>
-    </>
-      
-    
+    <footer className="footer">Creado por: <strong>Carlos Flor</strong> y <strong>Santiago Acosta</strong></footer>
+  </>
+
+
   )
 }
       
