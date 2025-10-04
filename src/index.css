@@ -1,0 +1,149 @@
+/* index.css — Minimal Colorful + Manrope + fondo desvanecido */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Outfit:wght@500;700&display=swap');
+
+/* ===== Paleta ===== */
+:root{
+  --heading-font: "Outfit", system-ui, sans-serif;
+  --bg:#f6f7fb;
+  --panel:#ffffff;
+  --text:#111827;
+  --muted:#6b7280;
+  --line:#e6e8ee;
+  --radius:14px;
+  --shadow:0 8px 22px rgba(16,24,40,.06);
+
+  /* acentos */
+  --accent:#7c3aed;        /* violeta */
+  --accent-2:#22d3ee;      /* cian */
+  --accent-soft:#f3f0ff;   /* fondo suave de acento */
+  --accent-ring:#c7d2fe;   /* focus ring */
+
+  /* estado */
+  --danger:#ef476f;
+}
+
+/* ===== Base ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+
+
+body{
+    font-family:"Manrope",system-ui,Segoe UI,Roboto,sans-serif;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1200px 620px at 8% 0%, #DACFFF 0%, transparent 60%),
+    radial-gradient(1000px 560px at 95% 12%, #BFE7FF 0%, transparent 52%),
+    #DFE3F1;
+
+}
+
+main{
+  width:min(880px,94vw);
+  margin:56px auto;
+  background:var(--panel);
+  border-radius:16px;
+  padding:32px;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+
+h1, h2 {
+  font-family: var(--heading-font);
+  letter-spacing: .2px;
+}
+
+h1{ font-weight:700; }   
+h2{ font-weight:600; }
+
+/* ===== Filtros (pills) ===== */
+.filters{display:flex;gap:10px;margin:6px 0 14px}
+.filters button{
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--text);
+  padding:8px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease, background .12s;
+}
+.filters button:hover{ transform:translateY(-1px); box-shadow:0 6px 14px rgba(16,24,40,.06); }
+.filters button.active{
+  background:linear-gradient(135deg, var(--accent-soft), #eefaff);
+  border-color:#747ab8;
+  color:#9409ff;
+}
+
+/* ===== Formulario ===== */
+form{
+  display:grid; grid-template-columns:1fr auto; gap:10px; margin:10px 0 18px;
+}
+input[type="text"]{
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--text);
+  outline:none;
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+input[type="text"]::placeholder{color:#212224}
+input[type="text"]:focus{
+  border-color:transparent;
+  box-shadow:0 0 0 3px var(--accent-ring);
+}
+form button{
+  border:1px solid transparent;
+  border-radius:12px;
+  padding:12px 16px;
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  transition: filter .12s ease, transform .12s ease;
+}
+form button[disabled]{opacity:.6; cursor:not-allowed}
+form button:hover:not([disabled]){ filter:brightness(.97); transform:translateY(-1px); }
+
+ul{list-style:none; padding:0; margin:0}
+li{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 14px;
+  margin-bottom:10px;
+  transition:box-shadow .15s ease, transform .15s ease, border-color .15s ease;
+}
+li:hover{ box-shadow:0 6px 16px rgba(16,24,40,.06); transform:translateY(-1px); }
+li span{ line-height:1.45 }
+
+input[type="checkbox"]{ accent-color: var(--accent); }
+
+li button{
+  border:1px solid transparent;
+  background:var(--danger);
+  color:#f7f7f7;
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  transition: filter .12s ease, transform .12s ease;
+}
+li button:hover{ filter:brightness(.95); transform:translateY(-1px); }
+
+.toolbar{display:flex; align-items:center; gap:10px; margin:6px 0 12px}
+.counter{
+  font-size:13px; color:var(--muted);
+  padding:6px 10px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:#dbaeae;
+}
+
+.footer{
+  margin-top:16px;
+  color:var(--muted);
+  text-align:center;
+  font-size:14px;
+}
